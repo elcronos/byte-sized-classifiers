@@ -1,0 +1,4 @@
+# Every byte counts here: never convert line endings.
+*.bin binary
+models/*/*.py -text
+experiments/weights_only/mnist_37.py -text
