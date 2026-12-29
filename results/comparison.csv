@@ -1,0 +1,54 @@
+dataset,name,author,kind,bytes,bytes_count,accuracy,checked,source
+mnist,96-byte Jelly program,ke_vgeniy,golf,96,code + weights,95.13,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
+mnist,mnist_122_pylab,this repo,ours,122,code + weights,87.50,rerun,models/mnist/mnist_122_pylab.py
+mnist,mnist_126_numpy,this repo,ours,126,code + weights,87.50,rerun,models/mnist/mnist_126_numpy.py
+mnist,128-byte Jelly program,Solstice Emporium,golf,128,code + weights,97.18,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
+mnist,mnist_134_pylab,this repo,ours,134,code + weights,91.64,rerun,models/mnist/mnist_134_pylab.py
+mnist,mnist_138_numpy,this repo,ours,138,code + weights,91.64,rerun,models/mnist/mnist_138_numpy.py
+mnist,mnist_140_pylab,this repo,ours,140,code + weights,92.61,rerun,models/mnist/mnist_140_pylab.py
+mnist,mnist_142_pylab,this repo,ours,142,code + weights,92.85,rerun,models/mnist/mnist_142_pylab.py
+mnist,143-byte PyLab program,ajanraj,golf,143,code + weights,95.31,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
+mnist,143-byte PyLab program,Lennon J. Shikhman,golf,143,code + weights,95.08,rerun,comment on Miles Cranmer's LinkedIn post
+mnist,mnist_144_numpy,this repo,ours,144,code + weights,92.61,rerun,models/mnist/mnist_144_numpy.py
+mnist,mnist_146_numpy,this repo,ours,146,code + weights,92.85,rerun,models/mnist/mnist_146_numpy.py
+mnist,147-byte numpy program,Solstice Emporium,golf,147,code + weights,95.26,rerun,https://x.com/SolsticeEm73365/status/2137307196853739661
+mnist,149-byte numpy program,Gary Stafford,golf,149,code + weights,95.02,rerun,comment on Miles Cranmer's LinkedIn post
+mnist,150-byte PyLab program,Benedict W. J. Irwin,golf,150,code + weights,95.11,rerun,comment on Miles Cranmer's LinkedIn post
+mnist,Original 154-byte program,Miles Cranmer,golf,154,code + weights,95.11,rerun,https://x.com/MilesCranmer/status/2137236204248764563
+mnist,3-cent microcontroller net,cpldcpu,small,424,weights,90.07,reported,https://cpldcpu.com/2024/05/02/machine-learning-mnist-inference-on-the-3-cent-microcontroller/
+mnist,Kilobyte Models CNN2,Sahil Rajesh Dhayalkar,small,524,model data,96.41,reported,https://arxiv.org/abs/2608.00860
+mnist,mnist_568_net_numpy,this repo,ours,568,code + weights,95.22,rerun,models/mnist/mnist_568_net_numpy.py
+mnist,600-byte x86-64 machine code,lillycham,small,600,code + weights,95.10,reported,https://github.com/lillycham/mnist-golf
+mnist,mnist_784_net_numpy,this repo,ours,784,code + weights,97.71,rerun,models/mnist/mnist_784_net_numpy.py
+mnist,mnist_865_net_numpy,this repo,ours,865,code + weights,98.17,rerun,models/mnist/mnist_865_net_numpy.py
+mnist,Philleo-993,J. Philleo,small,993,code + weights compressed,99.25,reported,https://github.com/jphilleo/mnist-golf-1000
+mnist,Four-agent classifier,Park et al.,small,1957,code + weights compressed,99.41,reported,https://arxiv.org/abs/2609.21032
+mnist,Linear classifier,LeCun et al. 1998,standard,31400,7850 weights at 4 bytes,88.00,reported,https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf
+mnist,LeNet-5,LeCun et al. 1998,standard,240000,60000 weights at 4 bytes,99.05,reported,https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf
+cifar10,cifar_142_numpy,this repo,ours,142,code + weights,30.79,rerun,models/cifar10/cifar_142_numpy.py
+cifar10,smol-cifar 143,Aung,golf,143,code + weights,25.92,reported,https://arkaung.github.io/smol-cifar/
+cifar10,cifar_189_numpy,this repo,ours,189,code + weights,33.42,rerun,models/cifar10/cifar_189_numpy.py
+cifar10,smol-cifar 225,Aung,golf,225,code + weights,31.87,reported,https://arkaung.github.io/smol-cifar/
+cifar10,smol-cifar 258,Aung,golf,258,code + weights,36.96,reported,https://arkaung.github.io/smol-cifar/
+cifar10,cifar_337_numpy,this repo,ours,337,code + weights,39.27,rerun,models/cifar10/cifar_337_numpy.py
+cifar10,smol-cifar 413,Aung,golf,413,code + weights,43.69,reported,https://arkaung.github.io/smol-cifar/
+cifar10,smol-cifar 498,Aung,golf,498,code + weights,46.36,reported,https://arkaung.github.io/smol-cifar/
+cifar10,cifar_578_numpy,this repo,ours,578,code + weights,42.47,rerun,models/cifar10/cifar_578_numpy.py
+cifar10,cifar_579_net_numpy,this repo,ours,579,code + weights,45.88,rerun,models/cifar10/cifar_579_net_numpy.py
+cifar10,cifar_661_net_numpy,this repo,ours,661,code + weights,47.13,rerun,models/cifar10/cifar_661_net_numpy.py
+cifar10,cifar_733_net_numpy,this repo,ours,733,code + weights,50.80,rerun,models/cifar10/cifar_733_net_numpy.py
+cifar10,cifar_1118_net_numpy,this repo,ours,1118,code + weights,54.07,rerun,models/cifar10/cifar_1118_net_numpy.py
+cifar10,cifar_1213_net_numpy,this repo,ours,1213,code + weights,55.90,rerun,models/cifar10/cifar_1213_net_numpy.py
+cifar10,cifar_1663_net_numpy,this repo,ours,1663,code + weights,60.15,rerun,models/cifar10/cifar_1663_net_numpy.py
+cifar10,cifar_2250_net_numpy,this repo,ours,2250,code + weights,61.62,rerun,models/cifar10/cifar_2250_net_numpy.py
+cifar10,cifar_3028_net_numpy,this repo,ours,3028,code + weights,64.98,rerun,models/cifar10/cifar_3028_net_numpy.py
+cifar10,cifar_4516_net_numpy,this repo,ours,4516,code + weights,66.94,rerun,models/cifar10/cifar_4516_net_numpy.py
+cifar10,Small CNN for 8 KB of memory,arXiv 2005.04968,small,5390,model,60.40,reported,https://arxiv.org/abs/2005.04968
+cifar10,uNAS,Liberis et al.,small,11400,weights at 1 byte,86.49,reported,https://arxiv.org/abs/2010.14246
+cifar10,Cifaraki,anadim,small,34537,code + weights compressed,94.35,reported,https://github.com/anadim/cifaraki
+cifar10,Small CNN for 64 KB of memory,arXiv 2005.04968,small,58230,model,65.70,reported,https://arxiv.org/abs/2005.04968
+cifar10,ResNet-20,He et al. 2015,standard,1080000,0.27M weights at 4 bytes,91.25,reported,https://arxiv.org/abs/1512.03385
+cifar10,ResNet-110,He et al. 2015,standard,6800000,1.7M weights at 4 bytes,93.57,reported,https://arxiv.org/abs/1512.03385
+cifar10,MobileNetV2,huyvnphan,standard,8948000,2.237M weights at 4 bytes,93.91,reported,https://github.com/huyvnphan/PyTorch-CIFAR10
+cifar10,ResNet-18,huyvnphan,standard,44696000,11.174M weights at 4 bytes,93.07,reported,https://github.com/huyvnphan/PyTorch-CIFAR10
+cifar10,ViT-H/14,Dosovitskiy et al. 2020,standard,2528000000,632M weights at 4 bytes,99.50,reported,https://arxiv.org/abs/2010.11929

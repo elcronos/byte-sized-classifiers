@@ -1,0 +1,3 @@
+from numpy import*
+for b,c,s in(b"_2`]P'&]?;*LYD.`@F$F/U1&*Mp]I'h`)AEKR:T[>C8KUU9D9)PQoB",8,2),(b"C(^D[(1i+(a^p%9C^%&(C(kUR()U-,F ($i(@m^Y[(^(s+M 7g4%(BW?G('Io%(p31C@P)j'(L741QUZB(F_e(13?@]^(^cD(s^a((ohZ((,V(Dp('l(+)Rm%pmU-(:nNb1%$B!B(%ap'()'7)(?n a'()$1,g%^(([(c^23`%Wg'aQF)(^Y",10,2),(b"+C1XK(^@(;L%5(kbCa+]^p[MI41jkXbm`B.N^1@Ah9M1]+1+b=4+Cp?)'+j?)R1l1@f)F**(#p&G)C%B&%U,2DTF^C_9h.h1^CC<LCCp* U@?CI(C,_,/++`4o^PJC1(_s^^aC-4^OVIbpLh(.((,C4+P(L o7jB(^MU1FTMRC$`&#&)FdSi[(_#KslCF22EhGh)^D'T5Ca1)^oC^:0^MbV)&=?!FTgG2",10,1):X*=X>0;a=c_[:len(X)-2:s]+r_[:3];X=einsum("abcde,bdef",(X-mean(X))[a][:,:,a],([*b]//3**c_[:4]%3-1).reshape(3,3,-1,c))
+p=argmax(X.sum((0,1)))

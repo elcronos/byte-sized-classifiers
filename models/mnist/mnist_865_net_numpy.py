@@ -1,0 +1,4 @@
+from numpy import*
+X=X[:,:,None]
+for b,c,s in(b"d.^L#:(3_4`07eU(&E",8,2),(b"p.SN^AoR'I8gJbSf(-l@$iQjB%Q.dXb^(p3%/P ((/-^k m+^:2p=akV^$Bg4UiZ(lVKdR1(%8GgVVHe%$9GQUWI% $i':$[p+Z*f>?sdo<]lAl&^%DoT^J([+BUKhD@(m$l.V`7[#EX+@6n",8,1),(b"%k_UCc(pS]@9)9U1`YBC.RjC./-1cLpjmA:]+Pp10I9(a?pY(I4X%C%X)'O[sf)1-5[[;c*pnW3B79g1]X9@4!+8-5f1+Ao,^S1f`?Y1!UEBR19b.$(,UE&j,fL%S]7;.,]mIe]%&4^9IER+",8,2),(b"2a(/&()(@%-lh*pFEl@+0+b[o')%p@^,C(^j+pVL%aFlC*=`,)FCU%@RB([TC(a()(<,1?,KB)^$[-p5*p!g$(g%B0]C$D$nF3]S4Cpm[%K0[]=b_2Ds2$8+?a^lf)2+'^$%@%.:F1Z-c$p_",8,1),(b"]W(]G)gB&)^s(C+C^(U&PKC++%C1s+UnC'U(#^7[[3f(1p +)),mX+(.(Fa*:Rm2+1([B_OpM)1po)^aa;(1Dp,Ca@V'^C]D1[XVbJC(+((^%4cV+((()(7Rg:^:)Bg!@&In+(((%+4C%Mp((((1B&i-))'*'1(,14^(C+^C1B^f^L`M)^:)",10,1):X*=X>0;a=c_[:len(X)-2:s]+r_[:3];X=einsum("abcde,bdef",(X-mean(X))[a][:,:,a],([*b]//3**c_[:4]%3-1).reshape(3,3,-1,c))
+p=argmax(X.sum((0,1)))

@@ -1,0 +1,3 @@
+from numpy import*
+for b,c,s in(b"$JEbSK*XE;aPJ/]X<hi>K!?S8M-ZMN'X?Uc?;YKd6a`F;!I2P_lZ;o",8,2),(b"($ S)$h((U9Y&Xp(V'Qh(pa() Tm(Q(%C1R=4$CCLE]!^8^''l kCOL1c)ef]laCkAn_P>5++^IT@W (U'Qi(Gb0) ;VKXm(%lRD^s:C%'=mnIg'?+R#On(10D6ZTNXC^/7n .2+#bQi?V 1",8,2),(b"P%5 hS[^BlMl1kN4c)(&G]G>?;CUAa+(GY>GjC%l'U2H1e%('(E%;[,MSPU$PTOLIIp(CQCU7EFs9))(4@5j3b^_E6B$%*LTf,(,M]D9&9U(L^1',VPXUF&$=^D 9D0p*1''2n5An((95mP<4L<^CT)'DQo_C,pKK7kd`kaUK()74XiX]5((",10,1):X*=X>0;a=c_[:len(X)-2:s]+r_[:3];X=einsum("abcde,bdef",(X-mean(X))[a][:,:,a],([*b]//3**c_[:4]%3-1).reshape(3,3,-1,c))
+p=argmax(X.sum((0,1)))

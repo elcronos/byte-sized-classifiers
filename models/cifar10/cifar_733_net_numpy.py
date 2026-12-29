@@ -1,0 +1,3 @@
+from numpy import*
+for b,c,s in(b"3AX&l%_`90=gdID!K!7+g+%7L&Q%0ODTBc?dU=ALDW<4p CJM '79L",8,2),(b"OT28[T=0Y=^+CR'1(6).og)[%Z('1^9fBb^GR^n(%$`1pM1nK&)0Ba'HTj<o(XD[gR+([B:B^cI)@%'lRN,C]91F]n0((5F3dp_A-d) ]E-UO(0p=TbB9@$CZ691pR,RfHhl'c(1! @((,0$",8,1),(b"]X^#*@$:icYECoCp'hV%=o*1XBmJ:pi(pY:U.^)sPN[Jm]F(U[OX%B(^0C_MFfL^'p_)]R$C+]Yf(R1($_U8:XB.^* np&([d (^)%DC8HB*1'F([S1T'T^[.512BR1(lp^T dlp,dXiZ^+p",8,2),(b"#T9YGU^,%ZC((oi i^B&0)5a02D(o!'(PoPb4((ZGZ@AD@?((2,];l)$l(]01]LfNK4C__D^7(M7-(C')p)+^5T5_$(R2f`d]a@[1@,=f B(^?4C4G,;_(1%p0:>X=B^>e,1CS0Q6)^'kT24O4-C_]LUM83;^(mR+:`T4[ogpo)(ikUifVCU",10,1):X*=X>0;a=c_[:len(X)-2:s]+r_[:3];X=einsum("abcde,bdef",(X-mean(X))[a][:,:,a],([*b]//3**c_[:4]%3-1).reshape(3,3,-1,c))
+p=argmax(X.sum((0,1)))

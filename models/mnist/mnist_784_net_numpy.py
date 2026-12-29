@@ -1,0 +1,4 @@
+from numpy import*
+X=X[:,:,None]
+for b,c,s in(b"i:g@f:[p]",4,2),(b"'(^h1(:L(+$sR(% $ 1lB'+8m[]a^^^*1pmm21:1RCF'X%( '_%n6+(G+^[`j[($V=(@ p(s",8,1),(b"*m1=p :(s)mi_'$j0(YJMXe`?U@ZSe'04sU]0RK(Kg@T%R(gp%@ja]3Vg `@3%m^)mfY.d<.!&9]^9^ddZU&ASA^&U$(V1o4C(^**60 $SOR$oja3%A+s9Z^4p48'l1XA.' m]=%s&9K+C^V",8,2),(b"-+(2%g;Dg1.c+6+UaU@U*.E[U((TmFjGN:7.F11^n2a71T(Gaa'a1?A#H%(6(4Tg3)p^a^ J$+/E+HgsKYM=o/l,pLT*)7Y(B^((L'a^[%(lQ5OLb]'o23&:-g(-FmXP^>CT+fF/'1_1L1R=",8,1),(b"X8j!A(eEp=#C1'C))L#J(o(^d(*)Cdd?B*m(%1DS^1gB_:s_(%:X _pg=((XC C[s141RXa)&@`Ch^]+p_jDD'^L]:4C^'')s?f+19;)F('&%A^KC+)1%(;_gs^?_C%SNW0+2,%'B#-@pGC^+(_)T[L^1:R=LR1V(1(L&'$Yp0'C]a(),?'9",10,1):X*=X>0;a=c_[:len(X)-2:s]+r_[:3];X=einsum("abcde,bdef",(X-mean(X))[a][:,:,a],([*b]//3**c_[:4]%3-1).reshape(3,3,-1,c))
+p=argmax(X.sum((0,1)))

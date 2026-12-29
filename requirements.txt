@@ -1,0 +1,6 @@
+numpy>=2
+pyarrow
+pillow
+torch
+matplotlib
+pytest
