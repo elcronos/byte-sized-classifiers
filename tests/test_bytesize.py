@@ -73,3 +73,29 @@ def test_shared_features_match_the_program():
     with Pool(1) as pool:
         for t, F in oneliner.features_of_many(found, "cifar10", images, pool):
             assert np.allclose(F, oneliner.features(t, images, pool), rtol=1e-4, atol=1e-2)
+
+
+def _import(path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_weights_only_files_have_the_stated_size():
+    folder = Path(__file__).parent.parent / "experiments/weights_only"
+    cifar = _import(folder / "cifar10.py")
+    images = np.random.default_rng(3).integers(0, 256, (4, 32, 32, 3), np.uint8)
+    for size in (77, 116, 154, 1540):
+        assert cifar.weights(size).shape == (154, 10)
+        assert set(cifar.predict(images, size)) <= set(range(10))
+    # 46 characters out of 93 hold 37 bytes.
+    source = (folder / "mnist_37.py").read_bytes()
+    key = source.split(b'"')[1]
+    assert len(source) == 1231 and len(key) == 46
+    number = 0
+    for c in key[::-1]:
+        number = number * 93 + list(oneliner.CHARS).index(c)
+    assert number.bit_length() <= 37 * 8
+    assert 0 <= run(source, np.random.default_rng(4).integers(0, 256, (28, 28), np.uint8)) <= 9

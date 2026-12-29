@@ -125,11 +125,12 @@ def samples(model):
 
 
 MNIST_LABELS = {
-    "mnist_122_pylab": ("122 B, 87.5%", 9, 0, "left"),
-    "mnist_134_pylab": ("134 B, 91.6%", 9, -4, "left"),
+    "mnist_122_pylab": ("122 B, 87.5%", 12, 0, "left"),
+    "mnist_127_numpy": ("127 B, 90.6%", 9, -4, "left"),
+    "mnist_302_numpy": ("302 B, 95.0%", 6, -13, "left"),
     "96-byte Jelly program": ("96 B in Jelly", 0, -14, "center"),
     "128-byte Jelly program": ("128 B in Jelly", 0, 13, "center"),
-    "Original 154-byte program": ("Miles Cranmer's\noriginal, 154 B", 9, -9, "left"),
+    "Original 154-byte program": ("Miles Cranmer's\noriginal, 154 B", 6, 22, "left"),
     "mnist_784_net_numpy": ("784 B, 97.7%", 9, -4, "left"),
     "mnist_865_net_numpy": ("865 B, 98.2%", 9, 0, "left"),
     "3-cent microcontroller net": ("3-cent chip", 9, 0, "left"),
