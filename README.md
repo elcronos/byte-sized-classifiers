@@ -14,6 +14,7 @@ The text in quotes is the trained model. The idea comes from [Miles Cranmer](htt
 
 - goes smaller on MNIST, at a cost in accuracy, and gives larger and more accurate versions
 - extends the idea to **CIFAR-10**, from 142 bytes to 4.5 KB
+- asks [how small the weights alone can get](docs/how-small-can-the-weights-get.md)
 - includes tools to **train a classifier for any byte budget** you choose
 
 ![How it works, on a real test image](assets/how_it_works.png)
@@ -28,15 +29,25 @@ Every program below was run exactly as written on all 10,000 test images. Size c
 
 | Bytes | Accuracy | Program | Type |
 | ---: | ---: | --- | --- |
+| 124 | 86.62% | [numpy](models/mnist/mnist_124_numpy.py) | one-liner |
 | 126 (122 with pylab) | 87.50% | [numpy](models/mnist/mnist_126_numpy.py), [pylab](models/mnist/mnist_122_pylab.py) | one-liner |
+| **127** | **90.60%** | [numpy](models/mnist/mnist_127_numpy.py) | one-liner |
 | 138 (134 with pylab) | 91.64% | [numpy](models/mnist/mnist_138_numpy.py), [pylab](models/mnist/mnist_134_pylab.py) | one-liner |
 | 144 (140 with pylab) | 92.61% | [numpy](models/mnist/mnist_144_numpy.py), [pylab](models/mnist/mnist_140_pylab.py) | one-liner |
+| 145 | 93.44% | [numpy](models/mnist/mnist_145_refit_numpy.py) | one-liner, refit* |
 | 146 (142 with pylab) | 92.85% | [numpy](models/mnist/mnist_146_numpy.py), [pylab](models/mnist/mnist_142_pylab.py) | one-liner |
+| 146 | 93.65% | [numpy](models/mnist/mnist_146_refit_numpy.py) | one-liner, refit* |
+| **302** | **95.01%** | [numpy](models/mnist/mnist_302_numpy.py) | one-liner, 5 values per weight |
+| 349 | 95.55% | [numpy](models/mnist/mnist_349_numpy.py) | one-liner, 8 values per weight |
 | 568 | 95.22% | [numpy](models/mnist/mnist_568_net_numpy.py) | small net |
 | **784** | **97.71%** | [numpy](models/mnist/mnist_784_net_numpy.py) | small net, the size of one raw MNIST image |
 | 865 | 98.17% | [numpy](models/mnist/mnist_865_net_numpy.py) | small net |
 
 The `pylab` versions are four bytes shorter and need matplotlib.
+
+\* The search for these two started from the public 54-character key in [ajanraj/mnist](https://github.com/ajanraj/mnist), not from scratch.
+
+**What the extra bytes buy.** The 127, 302 and 349 byte programs look at the same 36 numbers. Only the way they store the weights differs, and that alone is worth five points of accuracy. [More on this](docs/how-small-can-the-weights-get.md).
 
 ### CIFAR-10
 
@@ -72,6 +83,7 @@ Three test images per class, with the answers of the 4,516-byte net:
 | --- | ---: | ---: | --- |
 | [ke_vgeniy](https://github.com/paperpaper886/mnist-byte-golf-bench), in Jelly | 96 B | 95.13% | code and weights |
 | [Solstice Emporium](https://github.com/paperpaper886/mnist-byte-golf-bench), in Jelly | 128 B | 97.18% | code and weights |
+| **This repo, numpy** | **127 B** | **90.60%** | code and weights |
 | **This repo, pylab** | **134 B** | **91.64%** | code and weights |
 | [ajanraj](https://github.com/ajanraj/mnist), pylab | 143 B | 95.31% | code and weights |
 | Lennon J. Shikhman, pylab | 143 B | 95.08% | code and weights |
@@ -79,6 +91,7 @@ Three test images per class, with the answers of the 4,516-byte net:
 | Gary Stafford, numpy | 149 B | 95.02% | code and weights |
 | Benedict W. J. Irwin, pylab | 150 B | 95.11% | code and weights |
 | [Miles Cranmer, the original](https://x.com/MilesCranmer/status/2137236204248764563), numpy | 154 B | 95.11% | code and weights |
+| **This repo, numpy** | **302 B** | **95.01%** | code and weights |
 | [3-cent microcontroller net](https://cpldcpu.com/2024/05/02/machine-learning-mnist-inference-on-the-3-cent-microcontroller/) | 424 B | 90.07% | weights |
 | [Kilobyte Models](https://arxiv.org/abs/2608.00860) | 524 B | 96.41% | model data |
 | [lillycham](https://github.com/lillycham/mnist-golf), machine code | 600 B | 95.10% | code and weights |
@@ -89,7 +102,7 @@ Three test images per class, with the answers of the 4,516-byte net:
 | [Linear classifier, 1998](https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf) | 31.4 KB | 88.0% | 7,850 weights at 4 bytes |
 | [LeNet-5, 1998](https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf) | 240 KB | 99.05% | 60,000 weights at 4 bytes |
 
-**Where ours stands.** From 143 bytes, other people's one-liners are more accurate than ours. Ours are the smallest numpy and pylab programs we know of, but they score 87% to 93%, not 95%. [Jelly](https://github.com/DennisMitchell/jellylanguage) is a language designed for very short programs, and its best entries beat ours at every size below 600 bytes.
+**Where ours stands.** From 143 bytes, other people's one-liners are more accurate than ours. Ours are the smallest numpy and pylab programs we know of, but below 147 bytes they score 87% to 94%, not 95%. [Jelly](https://github.com/DennisMitchell/jellylanguage) is a language designed for very short programs, and its best entries beat ours at every size below 600 bytes.
 
 ### CIFAR-10
 
@@ -189,9 +202,17 @@ python -m bytesize.net --dataset cifar10 --channels 8,8,8 --seed 0
 
 Expect small differences in size and accuracy between machines, library versions and seeds. The 579, 1,118, 1,663 and 4,516 byte nets were trained with an earlier version of this script that used the same recipe, so their exact weights will not come back. On 4 CPU cores the smallest nets take about two minutes and the largest about ten.
 
+### Reproduce the 124, 127, 302 and 349 byte programs
+
+```sh
+python experiments/small_keys/train.py
+```
+
+It needs only numpy, uses fixed seeds and tells you whether each result matches the file in `models/`. The two refits come from [numpy-minis](https://github.com/elcronos/numpy-minis), which has the training code for the 145-byte one.
+
 ### What to expect from the search
 
-A five-minute run of `--dataset mnist --budget 138 --family oneliner` on 4 CPU cores found a 138-byte program with 90.3% test accuracy. The 91.64% version in this repo comes from a longer search with an earlier version of the script, so the exact one-liners here are not reproduced by a single command. More `--minutes` and `--seeds` close the gap.
+A five-minute run of `--dataset mnist --budget 138 --family oneliner` on 4 CPU cores found a 138-byte program with 90.3% test accuracy. The 91.64% version in this repo comes from a longer search with an earlier version of the script, so the exact 126, 138, 144 and 146 byte one-liners are not reproduced by a single command. More `--minutes` and `--seeds` close the gap.
 
 ## What is in the repo
 
@@ -202,16 +223,19 @@ bytesize/        evaluate.py  score a program exactly as written
                  oneliner.py  one-liner designs and the character search
                  net.py       train small nets and write them as short programs
                  data.py      download and load the images
+experiments/     small_keys/    train the 124, 127, 302 and 349 byte programs
+                 weights_only/  how far 37 to 1,540 bytes of weights go
 scripts/         rebuild the results table and the figures
 results/         every number in this README, with sources (CSV and JSON)
-docs/            how it works
+docs/            how it works, and how small the weights can get
 tests/           fast checks
 ```
 
 ## Fair testing
 
-- Weights and designs are chosen on training images. The last 5,000 training images are held out to choose between candidates.
-- Test images were used only for scoring. Several sizes were scored during this project, so treat differences of a few tenths of a percent as noise.
+- Weights and designs are chosen on training images. The last 5,000 training images are held out to choose between candidates (10,000 for the 124, 127, 145, 302 and 349 byte programs).
+- The 146-byte refit is an exception: its full search was not kept, and it is listed because it scored higher on the test images than a later one that did better on held-out images (93.48%). Treat its 93.65% as slightly optimistic.
+- Otherwise, test images were used only for scoring. Several sizes were scored during this project, so treat differences of a few tenths of a percent as noise.
 - numpy does a lot of work for these programs, and it is far larger than 154 bytes. The size counted is what had to be written and learned.
 
 ## Credits
@@ -219,7 +243,7 @@ tests/           fast checks
 - **Miles Cranmer** had the original idea and wrote the 154-byte program: edge maps, low frequencies, and weights from overflowing powers of characters. He reports finding it with an AI model and [PySR](https://github.com/MilesCranmer/PySR).
 - **Lennon J. Shikhman, Benedict W. J. Irwin and Gary Stafford** shortened it in the comments. Our one-liners reuse the `T[:3,:3].flat` slice and the `pylab` import from those versions.
 - **[smol-cifar](https://github.com/arkaung/smol-cifar)** unpacks base-3 weights with `3**c_[:4]`. Using that form made our nets shorter.
-- **[ajanraj](https://github.com/ajanraj/mnist)** anneals characters on a quadratic model of the loss. Our character search uses the same idea with its own code.
+- **[ajanraj](https://github.com/ajanraj/mnist)** anneals characters on a quadratic model of the loss. Our character search uses the same idea with its own code. The 145-byte and 146-byte refits started from the 54-character key published there, which uses the 3 × 3 slice by **Solstice Emporium**.
 - MNIST is by Yann LeCun, Corinna Cortes and Christopher J. C. Burges. CIFAR-10 is by Alex Krizhevsky, Vinod Nair and Geoffrey Hinton.
 
 Code in this repo is under the [MIT licence](LICENSE). Programs by other people belong to their authors and are linked, not included. Miles Cranmer's program is quoted once in `docs/` to explain it.

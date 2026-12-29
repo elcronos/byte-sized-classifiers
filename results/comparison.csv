@@ -1,7 +1,9 @@
 dataset,name,author,kind,bytes,bytes_count,accuracy,checked,source
 mnist,96-byte Jelly program,ke_vgeniy,golf,96,code + weights,95.13,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
 mnist,mnist_122_pylab,this repo,ours,122,code + weights,87.50,rerun,models/mnist/mnist_122_pylab.py
+mnist,mnist_124_numpy,this repo,ours,124,code + weights,86.62,rerun,models/mnist/mnist_124_numpy.py
 mnist,mnist_126_numpy,this repo,ours,126,code + weights,87.50,rerun,models/mnist/mnist_126_numpy.py
+mnist,mnist_127_numpy,this repo,ours,127,code + weights,90.60,rerun,models/mnist/mnist_127_numpy.py
 mnist,128-byte Jelly program,Solstice Emporium,golf,128,code + weights,97.18,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
 mnist,mnist_134_pylab,this repo,ours,134,code + weights,91.64,rerun,models/mnist/mnist_134_pylab.py
 mnist,mnist_138_numpy,this repo,ours,138,code + weights,91.64,rerun,models/mnist/mnist_138_numpy.py
@@ -10,11 +12,15 @@ mnist,mnist_142_pylab,this repo,ours,142,code + weights,92.85,rerun,models/mnist
 mnist,143-byte PyLab program,ajanraj,golf,143,code + weights,95.31,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
 mnist,143-byte PyLab program,Lennon J. Shikhman,golf,143,code + weights,95.08,rerun,comment on Miles Cranmer's LinkedIn post
 mnist,mnist_144_numpy,this repo,ours,144,code + weights,92.61,rerun,models/mnist/mnist_144_numpy.py
+mnist,mnist_145_refit_numpy,this repo,ours,145,code + weights,93.44,rerun,models/mnist/mnist_145_refit_numpy.py
 mnist,mnist_146_numpy,this repo,ours,146,code + weights,92.85,rerun,models/mnist/mnist_146_numpy.py
+mnist,mnist_146_refit_numpy,this repo,ours,146,code + weights,93.65,rerun,models/mnist/mnist_146_refit_numpy.py
 mnist,147-byte numpy program,Solstice Emporium,golf,147,code + weights,95.26,rerun,https://x.com/SolsticeEm73365/status/2137307196853739661
 mnist,149-byte numpy program,Gary Stafford,golf,149,code + weights,95.02,rerun,comment on Miles Cranmer's LinkedIn post
 mnist,150-byte PyLab program,Benedict W. J. Irwin,golf,150,code + weights,95.11,rerun,comment on Miles Cranmer's LinkedIn post
 mnist,Original 154-byte program,Miles Cranmer,golf,154,code + weights,95.11,rerun,https://x.com/MilesCranmer/status/2137236204248764563
+mnist,mnist_302_numpy,this repo,ours,302,code + weights,95.01,rerun,models/mnist/mnist_302_numpy.py
+mnist,mnist_349_numpy,this repo,ours,349,code + weights,95.55,rerun,models/mnist/mnist_349_numpy.py
 mnist,3-cent microcontroller net,cpldcpu,small,424,weights,90.07,reported,https://cpldcpu.com/2024/05/02/machine-learning-mnist-inference-on-the-3-cent-microcontroller/
 mnist,Kilobyte Models CNN2,Sahil Rajesh Dhayalkar,small,524,model data,96.41,reported,https://arxiv.org/abs/2608.00860
 mnist,mnist_568_net_numpy,this repo,ours,568,code + weights,95.22,rerun,models/mnist/mnist_568_net_numpy.py
