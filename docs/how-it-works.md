@@ -26,7 +26,8 @@ p=argmin([*b"+0GZe1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"]**c_[11:
    raised to ten different powers. These numbers are too big for a 64-bit
    integer, so they wrap around and come out looking random. One character
    therefore gives ten weights.
-4. **Pick a digit.** Multiply, add up ten scores, and take the smallest.
+4. **Pick a digit.** Multiply, add up ten scores, and take the smallest. Some
+   programs here use `argmax` and take the largest instead. The idea is the same.
 
 Nobody can choose ten weights freely with one character: there are only 93
 usable characters, so only 93 possible sets of ten. Training means searching for

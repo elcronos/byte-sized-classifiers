@@ -2,12 +2,10 @@
 
 **Image classifiers a few hundred bytes long, weights included, for MNIST and CIFAR-10.**
 
-This whole program reads handwritten digits and gets 91.6% of the MNIST test images right. It is 138 bytes long, and one MNIST image is 784.
+This whole program reads handwritten digits and gets 90.6% of the MNIST test images right. It is 127 bytes long, and one MNIST image is 784.
 
 ```python
-from numpy import*
-d=gradient
-p=argmin([*b"|rbYB~;rGnK[:dg5blX(dn(@|!A@SOgQ'O_.SK(|4Sk@+]kP"]**c_[9:19]@fft.fftn(X*d(d(X))).T[:2,:4].flat)
+from numpy import*;d=gradient;p=argmax([*b" me<o}EZ,>.$}%SG]xP(oOai'kh;A&Js>VdC"]**c_[15:25]@fft.fftn(X*d(d(X))).T[:2,:3].flat)
 ```
 
 The text in quotes is the trained model. The idea comes from [Miles Cranmer](https://x.com/MilesCranmer/status/2137236204248764563), who posted a 154-byte MNIST classifier with 95.1% accuracy in December 2026. This repo:
@@ -21,6 +19,32 @@ The text in quotes is the trained model. The idea comes from [Miles Cranmer](htt
 
 [How it works, step by step](docs/how-it-works.md)
 
+## Quick start
+
+```sh
+git clone https://github.com/elcronos/byte-sized-classifiers
+cd byte-sized-classifiers
+pip install -r requirements.txt
+
+python -m bytesize.evaluate models/mnist/mnist_127_numpy.py   # score one program
+python -m bytesize.evaluate models/*/*.py                     # score them all
+python -m pytest                                              # quick checks, no download
+```
+
+The first run downloads MNIST (11 MB) or CIFAR-10 (145 MB) into `data/`. Running a classifier needs only 64-bit numpy 2 or newer. Training the nets also needs PyTorch. No GPU is needed.
+
+To use a program yourself, put one image in `X`, run it and read `p`:
+
+```python
+from bytesize.data import load, CLASSES
+images, labels = load("cifar10", "test")
+scope = {"X": images[0].copy()}
+exec(open("models/cifar10/cifar_4516_net_numpy.py").read(), scope)
+print(CLASSES["cifar10"][int(scope["p"])])
+```
+
+`X` must be a writable array of raw 0 to 255 pixels, 28 × 28 for MNIST or 32 × 32 × 3 for CIFAR-10.
+
 ## Results
 
 Every program below was run exactly as written on all 10,000 test images. Size counts everything in the file: imports, code and weights. Python and numpy themselves do not count.
@@ -29,25 +53,19 @@ Every program below was run exactly as written on all 10,000 test images. Size c
 
 | Bytes | Accuracy | Program | Type |
 | ---: | ---: | --- | --- |
-| 124 | 86.62% | [numpy](models/mnist/mnist_124_numpy.py) | one-liner |
-| 126 (122 with pylab) | 87.50% | [numpy](models/mnist/mnist_126_numpy.py), [pylab](models/mnist/mnist_122_pylab.py) | one-liner |
-| **127** | **90.60%** | [numpy](models/mnist/mnist_127_numpy.py) | one-liner |
+| 124 (120 with pylab) | 86.62% | [numpy](models/mnist/mnist_124_numpy.py), [pylab](models/mnist/mnist_120_pylab.py) | one-liner |
+| **127 (123 with pylab)** | **90.60%** | [numpy](models/mnist/mnist_127_numpy.py), [pylab](models/mnist/mnist_123_pylab.py) | one-liner |
 | 138 (134 with pylab) | 91.64% | [numpy](models/mnist/mnist_138_numpy.py), [pylab](models/mnist/mnist_134_pylab.py) | one-liner |
-| 144 (140 with pylab) | 92.61% | [numpy](models/mnist/mnist_144_numpy.py), [pylab](models/mnist/mnist_140_pylab.py) | one-liner |
 | 145 | 93.44% | [numpy](models/mnist/mnist_145_refit_numpy.py) | one-liner, refit* |
-| 146 (142 with pylab) | 92.85% | [numpy](models/mnist/mnist_146_numpy.py), [pylab](models/mnist/mnist_142_pylab.py) | one-liner |
-| 146 | 93.65% | [numpy](models/mnist/mnist_146_refit_numpy.py) | one-liner, refit* |
-| **302** | **95.01%** | [numpy](models/mnist/mnist_302_numpy.py) | one-liner, 5 values per weight |
-| 349 | 95.55% | [numpy](models/mnist/mnist_349_numpy.py) | one-liner, 8 values per weight |
-| 568 | 95.22% | [numpy](models/mnist/mnist_568_net_numpy.py) | small net |
+| 302 | 95.01% | [numpy](models/mnist/mnist_302_numpy.py) | one-liner, 5 values per weight |
 | **784** | **97.71%** | [numpy](models/mnist/mnist_784_net_numpy.py) | small net, the size of one raw MNIST image |
 | 865 | 98.17% | [numpy](models/mnist/mnist_865_net_numpy.py) | small net |
 
-The `pylab` versions are four bytes shorter and need matplotlib.
+The `pylab` versions are four bytes shorter and need matplotlib. The other MNIST sizes are in [the full list](docs/all-mnist-programs.md).
 
-\* The search for these two started from the public 54-character key in [ajanraj/mnist](https://github.com/ajanraj/mnist), not from scratch.
+\* The search for this one started from the public 54-character key in [ajanraj/mnist](https://github.com/ajanraj/mnist), not from scratch.
 
-**What the extra bytes buy.** The 127, 302 and 349 byte programs look at the same 36 numbers. Only the way they store the weights differs, and that alone is worth five points of accuracy. [More on this](docs/how-small-can-the-weights-get.md).
+**What the extra bytes buy.** The 127, 302 and [349 byte](models/mnist/mnist_349_numpy.py) programs look at the same 36 numbers. Only the way they store the weights differs, and that alone is worth five points of accuracy. [More on this](docs/how-small-can-the-weights-get.md).
 
 ### CIFAR-10
 
@@ -82,8 +100,8 @@ Three test images per class, with the answers of the 4,516-byte net:
 | Model | Size | Accuracy | What the size counts |
 | --- | ---: | ---: | --- |
 | [ke_vgeniy](https://github.com/paperpaper886/mnist-byte-golf-bench), in Jelly | 96 B | 95.13% | code and weights |
+| **This repo, pylab** | **123 B** | **90.60%** | code and weights |
 | [Solstice Emporium](https://github.com/paperpaper886/mnist-byte-golf-bench), in Jelly | 128 B | 97.18% | code and weights |
-| **This repo, numpy** | **127 B** | **90.60%** | code and weights |
 | **This repo, pylab** | **134 B** | **91.64%** | code and weights |
 | [ajanraj](https://github.com/ajanraj/mnist), pylab | 143 B | 95.31% | code and weights |
 | Lennon J. Shikhman, pylab | 143 B | 95.08% | code and weights |
@@ -133,32 +151,6 @@ Three test images per class, with the answers of the 4,516-byte net:
 **Where ours stands.** Ours lead below 200 bytes. smol-cifar leads from 258 to about 600 bytes. From 733 bytes to 4.5 KB we found no other published model at these sizes, which doesn't prove there are none. The larger models are much more accurate: this repo is about how much survives in very little space, not about replacing them.
 
 **How to read these tables.** We ran our own programs, the original and the versions by Shikhman, Stafford, Irwin and Solstice Emporium (147 bytes) ourselves. All other scores are as reported by their authors or by the [MNIST byte golf bench](https://github.com/paperpaper886/mnist-byte-golf-bench). Sizes are not all counted the same way, so read the last column before comparing. The data is in [`results/comparison.csv`](results/comparison.csv), checked on 29 December 2026. New entries appear daily, so corrections are welcome.
-
-## Quick start
-
-```sh
-git clone https://github.com/elcronos/byte-sized-classifiers
-cd byte-sized-classifiers
-pip install -r requirements.txt
-
-python -m bytesize.evaluate models/mnist/mnist_138_numpy.py   # score one program
-python -m bytesize.evaluate models/*/*.py                     # score them all
-python -m pytest                                              # quick checks, no download
-```
-
-The first run downloads MNIST (11 MB) or CIFAR-10 (145 MB) into `data/`. Running a classifier needs only 64-bit numpy 2 or newer. Training the nets also needs PyTorch. No GPU is needed.
-
-To use a program yourself, put one image in `X`, run it and read `p`:
-
-```python
-from bytesize.data import load, CLASSES
-images, labels = load("cifar10", "test")
-scope = {"X": images[0].copy()}
-exec(open("models/cifar10/cifar_4516_net_numpy.py").read(), scope)
-print(CLASSES["cifar10"][int(scope["p"])])
-```
-
-`X` must be a writable array of raw 0 to 255 pixels, 28 × 28 for MNIST or 32 × 32 × 3 for CIFAR-10.
 
 ## Train your own, for any budget
 
@@ -227,14 +219,14 @@ experiments/     small_keys/    train the 124, 127, 302 and 349 byte programs
                  weights_only/  how far 37 to 1,540 bytes of weights go
 scripts/         rebuild the results table and the figures
 results/         every number in this README, with sources (CSV and JSON)
-docs/            how it works, and how small the weights can get
+docs/            how it works, every MNIST size, how small the weights can get
 tests/           fast checks
 ```
 
 ## Fair testing
 
 - Weights and designs are chosen on training images. The last 5,000 training images are held out to choose between candidates (10,000 for the 124, 127, 145, 302 and 349 byte programs).
-- The 146-byte refit is an exception: its full search was not kept, and it is listed because it scored higher on the test images than a later one that did better on held-out images (93.48%). Treat its 93.65% as slightly optimistic.
+- The [146-byte refit](docs/all-mnist-programs.md) is an exception: its full search was not kept, and it is listed because it scored higher on the test images than a later one that did better on held-out images (93.48%). Treat its 93.65% as slightly optimistic.
 - Otherwise, test images were used only for scoring. Several sizes were scored during this project, so treat differences of a few tenths of a percent as noise.
 - numpy does a lot of work for these programs, and it is far larger than 154 bytes. The size counted is what had to be written and learned.
 

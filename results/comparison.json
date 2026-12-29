@@ -12,6 +12,17 @@
  },
  {
   "dataset": "mnist",
+  "name": "mnist_120_pylab",
+  "author": "this repo",
+  "kind": "ours",
+  "bytes": 120,
+  "bytes_count": "code + weights",
+  "accuracy": 86.62,
+  "checked": "rerun",
+  "source": "models/mnist/mnist_120_pylab.py"
+ },
+ {
+  "dataset": "mnist",
   "name": "mnist_122_pylab",
   "author": "this repo",
   "kind": "ours",
@@ -20,6 +31,17 @@
   "accuracy": 87.5,
   "checked": "rerun",
   "source": "models/mnist/mnist_122_pylab.py"
+ },
+ {
+  "dataset": "mnist",
+  "name": "mnist_123_pylab",
+  "author": "this repo",
+  "kind": "ours",
+  "bytes": 123,
+  "bytes_count": "code + weights",
+  "accuracy": 90.6,
+  "checked": "rerun",
+  "source": "models/mnist/mnist_123_pylab.py"
  },
  {
   "dataset": "mnist",

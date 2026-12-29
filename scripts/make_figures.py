@@ -125,8 +125,8 @@ def samples(model):
 
 
 MNIST_LABELS = {
-    "mnist_122_pylab": ("122 B, 87.5%", 12, 0, "left"),
-    "mnist_127_numpy": ("127 B, 90.6%", 9, -4, "left"),
+    "mnist_120_pylab": ("120 B, 86.6%", 0, -13, "center"),
+    "mnist_123_pylab": ("123 B, 90.6%", 14, -4, "left"),
     "mnist_302_numpy": ("302 B, 95.0%", 6, -13, "left"),
     "96-byte Jelly program": ("96 B in Jelly", 0, -14, "center"),
     "128-byte Jelly program": ("128 B in Jelly", 0, 13, "center"),

@@ -1,6 +1,9 @@
 """Train the 124, 127, 302 and 349 byte MNIST programs. NumPy only, fixed seeds.
 
-    python experiments/small_keys/train.py --mode main
+    python experiments/small_keys/train.py                 # all four, about two minutes
+    python experiments/small_keys/train.py --mode main     # only the 127-byte one
+    python experiments/small_keys/train.py --mode energy   # only the 124-byte one
+    python experiments/small_keys/train.py --mode levels   # the 302 and 349 byte ones
 
 Each program is written to out/small_keys and compared with the file in models/.
 """
