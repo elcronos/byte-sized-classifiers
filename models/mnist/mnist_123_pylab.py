@@ -1,0 +1,1 @@
+from pylab import*;d=gradient;p=argmax([*b" me<o}EZ,>.$}%SG]xP(oOai'kh;A&Js>VdC"]**c_[15:25]@fftn(X*d(d(X))).T[:2,:3].flat)

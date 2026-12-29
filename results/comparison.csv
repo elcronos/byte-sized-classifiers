@@ -1,6 +1,8 @@
 dataset,name,author,kind,bytes,bytes_count,accuracy,checked,source
 mnist,96-byte Jelly program,ke_vgeniy,golf,96,code + weights,95.13,reported by the byte golf bench,https://github.com/paperpaper886/mnist-byte-golf-bench
+mnist,mnist_120_pylab,this repo,ours,120,code + weights,86.62,rerun,models/mnist/mnist_120_pylab.py
 mnist,mnist_122_pylab,this repo,ours,122,code + weights,87.50,rerun,models/mnist/mnist_122_pylab.py
+mnist,mnist_123_pylab,this repo,ours,123,code + weights,90.60,rerun,models/mnist/mnist_123_pylab.py
 mnist,mnist_124_numpy,this repo,ours,124,code + weights,86.62,rerun,models/mnist/mnist_124_numpy.py
 mnist,mnist_126_numpy,this repo,ours,126,code + weights,87.50,rerun,models/mnist/mnist_126_numpy.py
 mnist,mnist_127_numpy,this repo,ours,127,code + weights,90.60,rerun,models/mnist/mnist_127_numpy.py
